@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Zenith - Resposta</title>
+</head>
+<body>
+  <h2>Sua Pergunta:</h2>
+  <p id="question"></p>
+
+  <h2>Resposta da IA:</h2>
+  <pre id="answer"></pre>
+
+  <button id="copyBtn">📋 Copiar resposta</button>
+  <button id="backBtn">🔄 Nova pergunta</button>
+
+  <script>
+    const q = localStorage.getItem('zenith_prompt') || '';
+    const a = localStorage.getItem('zenith_answer') || '';
+
+    document.getElementById('question').textContent = q;
+    document.getElementById('answer').textContent = a;
+
+    // Copiar para área de transferência
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(a);
+        alert('Resposta copiada!');
+      } catch {
+        alert('Não foi possível copiar automaticamente.');
+      }
+    });
+
+    // Voltar para início
+    document.getElementById('backBtn').addEventListener('click', () => {
+      localStorage.removeItem('zenith_prompt');
+      localStorage.removeItem('zenith_answer');
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>
